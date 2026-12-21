@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict Lens: sustainability verdicts with receipts</title>
+<meta name="description" content="A Chrome extension that shows a sustainability verdict on Amazon, Target and Walmart product pages, quoting the page text it is based on. Private by design.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon128.png" alt="" width="32" height="32"><span>Verdict Lens</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<section class="hero">
+<p class="eyebrow">Chrome extension</p>
+<h1>A sustainability verdict on the product page, with receipts</h1>
+<p class="lead">Verdict Lens reads the product page you're on and gives a plain verdict. Every note quotes the page text behind it, so you can check the working. Everything stays on your device.</p>
+<p class="cta"><b>Coming soon to the Chrome Web Store.</b></p>
+<p class="fine">Works on Amazon (.com, .co.uk, .ca), Target and Walmart. Free. No account.</p>
+</section>
+
+<h2 id="what">What it does</h2>
+<ul class="verdicts" aria-label="The four verdicts">
+<li class="v-good">Good pick</li><li class="v-warn">Mixed</li><li class="v-bad">Poor</li><li class="v-neutral">Not enough info</li>
+</ul>
+<ul class="cards">
+<li><strong>A verdict card</strong>A 0 to 100 score, confidence, data coverage and a greenwash-risk flag.</li>
+<li><strong>Notes with receipts</strong>Each note quotes the page text it's based on.</li>
+<li><strong>Registry links</strong>One click to check a certification the page claims.</li>
+<li><strong>Find a better one</strong>A search for alternatives in the same store.</li>
+<li><strong>A footprint estimate</strong>Per unit from life-cycle studies where they exist. Otherwise a spend-based estimate from EPA factors.</li>
+<li><strong>Share</strong>Copy a text verdict or download a PNG card.</li>
+</ul>
+<p>The toolbar badge shows the verdict for the current tab. Press <code>Alt+Shift+V</code> to show or hide the card. Themes: auto, light or dark.</p>
+
+<h2 id="coverage">What gets a full verdict</h2>
+<p>Full verdicts cover:</p>
+<ul>
+<li><strong>Oral care:</strong> toothbrushes, brush heads, toothpaste, mouthwash, floss.</li>
+<li><strong>Personal care:</strong> shampoo, soap, deodorant, razors, cotton swabs.</li>
+<li><strong>Household:</strong> paper towels and toilet paper, trash bags, dish and laundry detergent, sponges.</li>
+</ul>
+<p>Everything else gets a check of its claims and certifications, plus a footprint estimate. It doesn't get an overall score.</p>
+
+<h2 id="how">How verdicts work</h2>
+<ol>
+<li>The extension reads the page: title, highlights, description, specs and ingredients.</li>
+<li>It applies written rules to materials, packaging, ingredients, certifications and green claims.</li>
+<li>It averages the dimensions that have data. Missing ones are left out, not counted as zero.</li>
+<li>It shows the score, how confident it is, and how much of the picture it could see.</li>
+</ol>
+<div class="note warn"><strong>Be clear on what this is.</strong> A verdict is an automated estimate from page text. It isn't a certification, an audit or a legal finding. It can be wrong, and the page can be wrong too. See the <a href="terms.html">terms and disclaimer</a>.</div>
+<p>The extension also flags vague claims such as "eco-friendly" when nothing backs them up. The EU now restricts generic environmental claims without proof (Directive (EU) 2024/825), and the extension treats them with the same caution everywhere.</p>
+
+<h2 id="health">A separate Health tab</h2>
+<p>The Health tab gives general notes on what a product may mean for your body, and for your mood and sleep. Every note links to a source and says how good the evidence is. Food pages can show Nutri-Score and nutrition facts from Open Food Facts. It never changes the sustainability score, and it isn't medical advice or an allergy checker.</p>
+<h2 id="personal">Your own score</h2>
+<p>Log what you buy and do, and see a personal score. Log a purchase with one click, from recently viewed products, from an Amazon order page prompt, or by importing your Amazon order history. Log actions such as walking or biking, a plant-based meal swap, or buying secondhand. Compare with your country and the world using Our World in Data figures, and set a monthly footprint goal.</p>
+
+<h2 id="privacy">Our privacy promise</h2>
+<ul>
+<li>Your data stays in your browser's extension storage on your device.</li>
+<li>No server. No account. No analytics. No ads. No affiliate links.</li>
+<li>Nothing about you leaves your device. Barcode lookups send just the barcode number to Open Beauty Facts and Open Food Facts, are rate-limited, and are cached for 30 days. On Walmart, the extension may reload the product page you're already on.</li>
+<li>Permissions: <code>storage</code>, plus access to those two databases. It runs only on Amazon, Target and Walmart.</li>
+<li>Export, restore or delete your data any time.</li>
+</ul>
+<p><a href="privacy.html">Read the full privacy policy</a></p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Is it free?</summary><p>Yes. There are no ads, no paid tier and no affiliate links.</p></details>
+<details><summary>Does it work on my browser?</summary><p>It's built for Chrome (version 102 or later). Other Chromium browsers that install from the Chrome Web Store may work, but they aren't tested.</p></details>
+<details><summary>Why did a product get "Not enough info"?</summary><p>The page didn't give enough to judge. If under 40% of the picture is visible, the extension says so rather than guess.</p></details>
+<details><summary>Can I trust the verdict?</summary><p>Use it as a starting point. It shows its working so you can check it, and the <a href="terms.html">terms</a> explain its limits. If a note looks wrong, use "Wrong?" on the card.</p></details>
+<details><summary>Do you see what I buy or browse?</summary><p>No. We run no server, so there's nothing to see. See the <a href="privacy.html">privacy policy</a>.</p></details>
+<details><summary>Is it affiliated with Amazon, Target or Walmart?</summary><p>No. It's independent, and those names are trademarks of their owners.</p></details>
+<details><summary>Something is broken. What do I do?</summary><p>Try the <a href="support.html">support page</a>. It covers the common problems and how to send a diagnostics report.</p></details>
+
+<h2>Ready to try it?</h2>
+<p class="cta"><b>Coming soon to the Chrome Web Store.</b></p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<ul><li><a href="index.html">Home</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and disclaimer</a></li><li><a href="uninstall.html">Uninstall</a></li></ul>
+<p>Verdict Lens is independent. It isn't affiliated with, or endorsed by, Amazon, Target or Walmart. Their names are trademarks of their owners.</p>
+<p>Contact: <a href="https://github.com/jwc10/verdict-lens/issues">GitHub Issues</a></p>
+</div></footer>
+</body>
+</html>

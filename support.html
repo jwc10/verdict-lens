@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support: Verdict Lens</title>
+<meta name="description" content="Help for Verdict Lens: the card does not show, a wrong verdict, importing Amazon order history, and exporting or deleting your data.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon128.png" alt="" width="32" height="32"><span>Verdict Lens</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="support.html" aria-current="page">Support</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Support</h1>
+<p class="lead">Quick answers first. If you're still stuck, there's a link to reach us at the bottom.</p>
+<ul>
+<li><a href="#card">The card doesn't show</a></li>
+<li><a href="#wrong">A verdict looks wrong</a></li>
+<li><a href="#import">Importing Amazon order history</a></li>
+<li><a href="#data">Export or delete your data</a></li>
+<li><a href="#more">More questions</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<h2 id="card">The card doesn't show</h2>
+<ol>
+<li>Check you're on a single product page, not a search or category page. Amazon pages have <code>/dp/</code> in the address, Target pages <code>/p/</code>, and Walmart pages <code>/ip/</code>.</li>
+<li>Check the site is supported: amazon.com, amazon.co.uk, amazon.ca, target.com or walmart.com.</li>
+<li>Press <code>Alt+Shift+V</code>. The card may be hidden or minimised. Press <code>Esc</code> on the card to minimise it, and the same shortcut to bring it back.</li>
+<li>Check the extension is on. In <code>chrome://extensions</code>, make sure Verdict Lens is enabled. In its Settings, make sure the site isn't turned off.</li>
+<li>Refresh the page. After an extension update, open product pages need a refresh.</li>
+<li>On a narrow window (under 1000 px wide), the card starts minimised so it doesn't cover the add-to-cart button. Click it to open.</li>
+<li>If the page is a product page and the card still says it couldn't read the page, the shop may have changed its layout. Use "Copy diagnostics" (see below) and send it to us.</li>
+</ol>
+
+<h2 id="wrong">A verdict looks wrong</h2>
+<ol>
+<li>Open the note you disagree with and click <strong>Wrong?</strong>. This saves a note on your device so you can review it later. It isn't sent to anyone.</li>
+<li>Click <strong>Copy diagnostics</strong> on the card, or in Settings → Diagnostics.</li>
+<li>Paste the result into a new issue on <a href="https://github.com/jwc10/verdict-lens/issues">GitHub Issues</a>, with the product page link and what you expected.</li>
+</ol>
+<p>Diagnostics list which page fields were found and what was read from the public product listing (title, brand, price, category path), with the page path, verdict, extension version and browser version. They contain no personal data. You can read them before you send.</p>
+<p>Check the method page too (Settings → How scoring works) to see how each score is built. Common causes: the page doesn't state the material, so a dimension is left out; or a vague claim like "eco-friendly" lowered the greenwashing check.</p>
+
+<h2 id="import">Import your Amazon order history</h2>
+<ol>
+<li>On Amazon, go to your account and choose <strong>Request your data</strong> (also called "Request My Data"). Pick <strong>Your Orders</strong> and submit the request.</li>
+<li>Amazon emails you when it's ready, which can take a few days. Download the zip and unzip it.</li>
+<li>Find <code>Retail.OrderHistory.1.csv</code>.</li>
+<li>In Verdict Lens, open Settings and find the import section. Choose the file.</li>
+<li>Check the preview, then import. Duplicates are skipped.</li>
+</ol>
+<p>The file is read on your device and isn't uploaded. Imported items are scored from the product name alone, so they're marked low confidence. Any CSV with a product-name column also works. Amazon changes how it names its menus, so the wording above may differ a little.</p>
+
+<h2 id="data">Export or delete your data</h2>
+<ul>
+<li><strong>Export:</strong> Settings → Your data → <b>Export backup (JSON)</b>. This saves a JSON file.</li>
+<li><strong>Restore:</strong> Settings → Your data → <b>Restore backup…</b>, then pick your JSON file.</li>
+<li><strong>Delete everything:</strong> Settings → Your data → <b>Clear all data</b> (click it twice to confirm). This deletes purchases, actions, recently viewed products, feedback, diagnostics, health goals and saved barcode lookups, and can't be undone, so export first if you want a copy.</li>
+<li><strong>Delete one purchase:</strong> open the toolbar popup and delete it from the logged purchases list.</li>
+<li><strong>Uninstall:</strong> removing the extension from <code>chrome://extensions</code> deletes all its stored data.</li>
+</ul>
+
+<h2 id="more">More questions</h2>
+<details><summary>What does the Health tab do?</summary><p>It gives general notes on what a product may mean for your body, and for your mood and sleep, each with a source and a label for how good the evidence is. It isn't medical advice or an allergy checker, and it never changes the sustainability score. You can turn it off in Settings → Health &amp; wellbeing.</p></details>
+<details><summary>Why did the verdict say "Not enough info"?</summary><p>The page gave too little to judge. Under 40% data coverage, the extension declines to score. Other pages from the same product line may list more.</p></details>
+<details><summary>What does "greenwash risk" mean?</summary><p>The page makes a claim the rest of the page contradicts, or relies on vague claims with no certification behind them.</p></details>
+<details><summary>Why is a cheap plastic product's footprint lower than a bamboo one?</summary><p>Where no life-cycle study covers the product, the estimate is spend-based, so it follows price. This is a known limit. Per-unit estimates from life-cycle studies are used where they exist.</p></details>
+<details><summary>Where is the keyboard shortcut set?</summary><p>The default is <code>Alt+Shift+V</code>. To change it, use Settings → Keyboard shortcut → Change shortcut, or open <code>chrome://extensions/shortcuts</code>.</p></details>
+<details><summary>Does my data sync between computers?</summary><p>No. It's stored locally on one browser profile. Use export and restore to move it.</p></details>
+<details><summary>How do I change the theme?</summary><p>Settings → Theme: Match system, Light or Dark.</p></details>
+
+<h2 id="contact">Contact</h2>
+<p>Open an issue on <a href="https://github.com/jwc10/verdict-lens/issues">GitHub Issues</a>. Please include the page link and your diagnostics. Issues are public, so don't post anything personal. This site and the extension have no server, so there's no support portal or account to look up.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<ul><li><a href="index.html">Home</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and disclaimer</a></li><li><a href="uninstall.html">Uninstall</a></li></ul>
+<p>Verdict Lens is independent. It isn't affiliated with, or endorsed by, Amazon, Target or Walmart. Their names are trademarks of their owners.</p>
+<p>Contact: <a href="https://github.com/jwc10/verdict-lens/issues">GitHub Issues</a></p>
+</div></footer>
+</body>
+</html>

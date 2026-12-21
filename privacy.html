@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy: Verdict Lens</title>
+<meta name="description" content="The Verdict Lens privacy policy. Your data stays on your device. No server, no account, no analytics.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon128.png" alt="" width="32" height="32"><span>Verdict Lens</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html" aria-current="page">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Privacy policy</h1>
+<p class="fine">Effective date: 2026-12-21</p>
+<p class="lead">Verdict Lens keeps your data on your device. It has no server and no account, and it sends nothing about you to us.</p>
+
+<h2>The short version</h2>
+<ul>
+<li>Everything you enter or log is stored in <code>chrome.storage.local</code> in your browser.</li>
+<li>We run no server, so we receive nothing.</li>
+<li>No analytics, tracking, ads or affiliate links. We don't sell or share data.</li>
+<li>Nothing about you leaves your device. The extension's own network calls are barcode lookups (just the number, for ingredients and for nutrition facts on food pages) to Open Beauty Facts and Open Food Facts, and, on Walmart, a reload of the product page you're already on.</li>
+<li>You can export, restore or delete your data at any time.</li>
+</ul>
+
+<h2>What the extension reads</h2>
+<p>On Amazon (amazon.com, amazon.co.uk, amazon.ca), Target (target.com) and Walmart (walmart.com), the extension reads the product page you're viewing so it can score it. It reads the title, brand, price, category, highlights, description, specs, ingredients and barcode, and any certifications the page claims. This happens on your device. The page content isn't sent anywhere.</p>
+<p>On an Amazon or Target order-confirmation page, it checks whether products you recently viewed appear on that page, so it can offer to log them. It doesn't store the order page or anything from it.</p>
+<p>It doesn't read your account details, payment details, passwords, cookies, messages or browsing outside those sites.</p>
+
+<h2>What the extension stores on your device</h2>
+<p>All of this is in <code>chrome.storage.local</code>. It doesn't sync to your Google account or any other device.</p>
+<div class="scroll"><table>
+<caption class="sr-only">What is stored locally</caption>
+<thead><tr><th scope="col">Data</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>Your settings: country, card side, theme, monthly goal, which sites are on</td><td>To work the way you set it up</td></tr>
+<tr><td>Purchases you log or import: product name, brand, store, product page URL, price, category, verdict, score, footprint estimate, date, and how it was logged</td><td>To calculate your personal score and footprint</td></tr>
+<tr><td>Actions you log (walk or bike, plant-based meal swap, secondhand)</td><td>To calculate emissions avoided</td></tr>
+<tr><td>Recently viewed products: the last 40, with the same fields as a purchase</td><td>To let you log a purchase later, and to match order pages</td></tr>
+<tr><td>Notes you flag as "Wrong?": the note, the quoted page text it was based on, the product name, page URL and score (up to 500 notes)</td><td>So you can review and export them</td></tr>
+<tr><td>Diagnostics: for each site, which page fields were found, as yes/no counts only</td><td>To show Settings → Diagnostics and help you report a broken page</td></tr>
+<tr><td>Health goals, only if you agree to save them in Settings: which of seven goals you ticked (for example "Sleep better" or "Pregnant, or trying to be"). They're used only on this device to highlight notes, are never sent or shared, and are left out of backups and diagnostics. Unticking the consent box deletes them.</td><td>To show which health notes matter most to you</td></tr>
+<tr><td>Barcode cache: ingredient lists and nutrition facts fetched by barcode, kept for 30 days</td><td>To avoid repeat lookups</td></tr>
+<tr><td>Storage version number</td><td>So updates don't lose your data</td></tr>
+</tbody></table></div>
+<p>The recently viewed list is the closest thing to browsing history. It stays on your device and is capped in size. You can clear it by clearing your data.</p>
+
+<h2>What the extension sends</h2>
+<p><strong>Barcode lookups.</strong> On some pages for products with ingredients (toothpaste, mouthwash, soap, shampoo, deodorant, detergent), the page lists only some or none of the ingredients. When that page loads, the extension automatically requests the full ingredient list by barcode, first from Open Beauty Facts (<code>world.openbeautyfacts.org</code>) and, if needed, from Open Food Facts (<code>world.openfoodfacts.org</code>).</p>
+<ul>
+<li>The request contains the barcode number only. It sends no cookies, no account details, no page URL and no product name.</li>
+<li>Like any web request, it reaches those servers from your IP address, and they may log it under their own policies. We don't control or receive those logs. See <a href="https://world.openfoodfacts.org/privacy">the Open Food Facts privacy policy</a>.</li>
+<li>Lookups are rate-limited (at most 12 a minute) and results are cached on your device for 30 days.</li>
+</ul>
+<p><strong>Nutrition lookups (Health tab).</strong> When you open a food page, the extension automatically sends the product's barcode number to Open Food Facts (<code>world.openfoodfacts.org</code>) to fetch its Nutri-Score, processing level and nutrition facts. The result is cached for 30 days. You can turn this off in Settings → Health &amp; wellbeing.</p>
+<p><strong>Walmart page reload.</strong> When you move between Walmart products without a full page load, Walmart's page still carries the previous product's data. The extension then fetches the product page you're on, once, from walmart.com, the same request your browser makes when you reload the page, with your usual walmart.com cookies. Nothing is sent to us, and the response is read on your device.</p>
+<p>The extension makes no other network requests. Reference data, such as country figures and emission factors, ships inside the extension.</p>
+
+<h2>Things that happen only when you ask</h2>
+<ul>
+<li><strong>Share:</strong> "Copy verdict" puts a text verdict on your clipboard. "Download image" saves a PNG card to your device. Nothing is uploaded.</li>
+<li><strong>Copy diagnostics:</strong> puts a short report on your clipboard: which page fields were found, what was read from the public product listing (title, brand, price, category path, the names of the spec rows, and counts of bullets and ingredients), the page path without any query string, the verdict, the extension version and the browser version. You choose where to paste it. It contains no personal data: no account details, no order history, no cookies. The Settings → Diagnostics version contains only the yes/no counts.</li>
+<li><strong>Export:</strong> saves your data as a JSON file on your device.</li>
+<li><strong>Registry links and "Find a better one":</strong> open another website in a new tab. That site's own policy applies.</li>
+</ul>
+
+<h2>Toolbar badge</h2>
+<p>The toolbar badge shows the verdict for the tab you're on. It's computed on your device and isn't stored beyond the session.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><code>storage</code>: to save the data listed above.</li>
+<li>Host access to <code>world.openbeautyfacts.org</code> and <code>world.openfoodfacts.org</code>: for the barcode lookups.</li>
+<li>Content scripts on amazon.com, amazon.co.uk, amazon.ca, target.com and walmart.com: to read product pages and show the card, and to reload a Walmart product page as described above.</li>
+</ul>
+
+<h2>What we don't do</h2>
+<ul>
+<li>No analytics, crash reporting or tracking of any kind.</li>
+<li>No ads and no affiliate links.</li>
+<li>No selling, sharing or transferring of user data to third parties, other than the barcode lookups described above.</li>
+<li>No use of data for creditworthiness or lending decisions.</li>
+<li>No remote code. All code ships inside the extension.</li>
+</ul>
+
+<h2>Your control</h2>
+<p>In Settings → Your data you can export everything as JSON (Export backup), restore a backup (Restore backup), or delete everything (Clear all data). Uninstalling the extension deletes all its stored data from your browser.</p>
+
+<h2>Uninstall page</h2>
+<p>When you uninstall, Chrome may open our <a href="uninstall.html">uninstall page</a>. It collects nothing. Its feedback link goes to our public GitHub Issues page, which you choose whether to use.</p>
+
+<h2>This website</h2>
+<p>This site is static. It has no scripts, cookies or analytics. It's hosted on GitHub Pages, which may log visits under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. We don't see those logs.</p>
+
+<h2>Children</h2>
+<p>Verdict Lens isn't directed at children and collects no personal information from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we'll update the effective date above. If a change affects what data leaves your device, we'll say so in the extension's release notes.</p>
+
+<h2>Contact</h2>
+<p>Questions: <a href="https://github.com/jwc10/verdict-lens/issues">GitHub Issues</a></p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<ul><li><a href="index.html">Home</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and disclaimer</a></li><li><a href="uninstall.html">Uninstall</a></li></ul>
+<p>Verdict Lens is independent. It isn't affiliated with, or endorsed by, Amazon, Target or Walmart. Their names are trademarks of their owners.</p>
+<p>Contact: <a href="https://github.com/jwc10/verdict-lens/issues">GitHub Issues</a></p>
+</div></footer>
+</body>
+</html>

@@ -32,6 +32,8 @@
 
 <h2>What the extension reads</h2>
 <p>On Amazon (amazon.com, amazon.co.uk, amazon.ca), Target (target.com) and Walmart (walmart.com), the extension reads the product page you're viewing so it can score it. It reads the title, brand, price, category, highlights, description, specs, ingredients and barcode, and any certifications the page claims. This happens on your device. The page content isn't sent anywhere.</p>
+<p>It also reads the star ratings and reviews shown on that page, to fill in the Quality section. The reviews themselves aren't stored or sent, and reviewer names aren't read.</p>
+<p>On those stores' search, category and product pages, it reads the name, price and rating of the products shown there, to judge whether a price is fair and to suggest better picks. It only reads pages you open yourself and never searches a store for you in the background. You can turn this off in Settings, under Prices and picks.</p>
 <p>On an Amazon or Target order-confirmation page, it checks whether products you recently viewed appear on that page, so it can offer to log them. It doesn't store the order page or anything from it.</p>
 <p>It doesn't read your account details, payment details, passwords, cookies, messages or browsing outside those sites.</p>
 
@@ -45,13 +47,17 @@
 <tr><td>Purchases you log or import: product name, brand, store, product page URL, price, category, verdict, score, footprint estimate, date, and how it was logged</td><td>To calculate your personal score and footprint</td></tr>
 <tr><td>Actions you log (walk or bike, plant-based meal swap, secondhand)</td><td>To calculate emissions avoided</td></tr>
 <tr><td>Recently viewed products: the last 40, with the same fields as a purchase</td><td>To let you log a purchase later, and to match order pages</td></tr>
+<tr><td>Products shown on store pages you open (search results, category pages and &quot;similar items&quot; rows): store, product ID, name, price, rating, number of ratings and price per unit. Kept for two days, up to 400. They're never sent or shared, and are left out of backups. Turning off Prices and picks deletes them</td><td>To compare prices and suggest better picks</td></tr>
+<tr><td>What matters to you: whether planet, health, quality and price each count normally, most, or not at all. Left out of backups</td><td>To work out the overall score your way</td></tr>
 <tr><td>Notes you flag as "Wrong?": the note, the quoted page text it was based on, the product name, page URL and score (up to 500 notes)</td><td>So you can review and export them</td></tr>
 <tr><td>Diagnostics: for each site, which page fields were found, as yes/no counts only</td><td>To show Settings → Diagnostics and help you report a broken page</td></tr>
 <tr><td>Health goals, only if you agree to save them in Settings: which of seven goals you ticked (for example "Sleep better" or "Pregnant, or trying to be"). They're used only on this device to highlight notes, are never sent or shared, and are left out of backups and diagnostics. Unticking the consent box deletes them.</td><td>To show which health notes matter most to you</td></tr>
+<tr><td>Your choice for the Animal products section (facts, vegetarian, vegan or off). It's never sent or shared, and is left out of backups</td><td>To show that section the way you want it</td></tr>
 <tr><td>Barcode cache: ingredient lists and nutrition facts fetched by barcode, kept for 30 days</td><td>To avoid repeat lookups</td></tr>
+<tr><td>Free AI summaries, only if you turn them on: up to 200, each reused for seven days. Left out of backups. Turning free AI off deletes them</td><td>To avoid reading the same page twice</td></tr>
 <tr><td>Storage version number</td><td>So updates don't lose your data</td></tr>
 </tbody></table></div>
-<p>The recently viewed list is the closest thing to browsing history. It stays on your device and is capped in size. You can clear it by clearing your data.</p>
+<p>The recently viewed list and the list of products shown on pages are the closest things to browsing history. They stay on your device and are capped in size. You can clear them by clearing your data.</p>
 
 <h2>What the extension sends</h2>
 <p><strong>Barcode lookups.</strong> On some pages for products with ingredients (toothpaste, mouthwash, soap, shampoo, deodorant, detergent), the page lists only some or none of the ingredients. When that page loads, the extension automatically requests the full ingredient list by barcode, first from Open Beauty Facts (<code>world.openbeautyfacts.org</code>) and, if needed, from Open Food Facts (<code>world.openfoodfacts.org</code>).</p>
@@ -62,6 +68,7 @@
 </ul>
 <p><strong>Nutrition lookups (Health tab).</strong> When you open a food page, the extension automatically sends the product's barcode number to Open Food Facts (<code>world.openfoodfacts.org</code>) to fetch its Nutri-Score, processing level and nutrition facts. The result is cached for 30 days. You can turn this off in Settings → Health &amp; wellbeing.</p>
 <p><strong>Walmart page reload.</strong> When you move between Walmart products without a full page load, Walmart's page still carries the previous product's data. The extension then fetches the product page you're on, once, from walmart.com, the same request your browser makes when you reload the page, with your usual walmart.com cookies. Nothing is sent to us, and the response is read on your device.</p>
+<p><strong>Free AI summaries (off unless you turn them on).</strong> If you turn this on in Settings, Chrome's own built-in AI sums up the listing and reviews on the page you're viewing. It runs on your computer, so the page isn't sent to us, to Google or to anyone else. The first time, Chrome downloads its AI model from Google, under <a href="https://www.google.com/chrome/privacy/">Chrome's privacy notice</a>.</p>
 <p>The extension makes no other network requests. Reference data, such as country figures and emission factors, ships inside the extension.</p>
 
 <h2>Things that happen only when you ask</h2>
@@ -69,7 +76,7 @@
 <li><strong>Share:</strong> "Copy verdict" puts a text verdict on your clipboard. "Download image" saves a PNG card to your device. Nothing is uploaded.</li>
 <li><strong>Copy diagnostics:</strong> puts a short report on your clipboard: which page fields were found, what was read from the public product listing (title, brand, price, category path, the names of the spec rows, and counts of bullets and ingredients), the page path without any query string, the verdict, the extension version and the browser version. You choose where to paste it. It contains no personal data: no account details, no order history, no cookies. The Settings → Diagnostics version contains only the yes/no counts.</li>
 <li><strong>Export:</strong> saves your data as a JSON file on your device.</li>
-<li><strong>Registry links and "Find a better one":</strong> open another website in a new tab. That site's own policy applies.</li>
+<li><strong>Registry links, better picks, store searches, "What Reddit says" and "Ask Google's AI":</strong> open another website in a new tab, with the product's name in the search. That site's own policy applies.</li>
 </ul>
 
 <h2>Toolbar badge</h2>
